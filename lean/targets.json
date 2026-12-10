@@ -24,6 +24,30 @@
           "value": "取等条件将四元数 Hilbert 空间约束为秩一，并要求标架向量几乎处处为单位向量。标架对能否实现取等，还取决于每个指标处的标架向量是否非零，包括零测集中的指标。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero coefficients at any index obstruct admissibility, including at null indices. Norm one in the rigidity statement is almost everywhere for each measure. A nonzero Parseval state forces each index set to be nonempty.",
+        "correspondence": {
+          "conclusion": "For each admissible state lower equality is equivalent to rank one and almost-everywhere unit frame norms. It yields both masses and the overlap equal to one and each entropy equal to zero. A pair admits such a state precisely under rigidity and everywhere nonzero frame vectors, and the target requires a realization.",
+          "correspondence": "The right action uses the opposite quaternionic module. Two applications of the same frame and entropy definitions preserve their respective measures. The universal, pairwise existential and model clauses follow the same order of logical dependence as the frozen exposition.",
+          "definitions": "Definition 1.9 on pp. 4–5 fixes the right Hilbert structure. Page 5 gives real right division, and p. 10 gives the Parseval, pointwise norm and Shannon entropy conventions.",
+          "hypotheses": "The carrier is complete, the two measure spaces are arbitrary, each family is a measurable continuous Parseval frame with pointwise norm at most one, and state admissibility is pointwise in both families.",
+          "reviewer": "site-review-1rnE2qtqA4EfnxwcMRMQnEFs-h85Z-hMCKItsKsuN2c",
+          "scope": "The source question spans the chain. This registration covers its middle link and whole-chain simultaneous equality. The first link in isolation, the terminal scalar endpoint in isolation, and the later Kraus and Crouzeix questions have independent coordinates.",
+          "source_statement": "Question 2.12 on p. 12 asks which frame pairs attain equality in Theorem 2.9, equation (11), on p. 11. The registered proposition specifies the Deutsch lower link and simultaneous equality."
+        },
+        "dependencies": "The frozen Lean target declares the quaternionic inner-product structure over Mathlib and uses Mathlib measures and rank. The solution wrapper separately invokes the pinned upstream theorem and is subject to repository CI.",
+        "domains": "The three universe parameters permit arbitrary complete right quaternionic carriers and two independent measured index types. The integrals are nonnegative and retain infinite entropy.",
+        "evidence": {
+          "audit_sha256": "5199ce159cd8b9d7e8de30484fbb8519b193d5d6cc21bf9ce7100a03e04fbd33",
+          "owner_pull_request": 1,
+          "proposal_sha256": "276a78b8684ca323631f87289acc3e3fc144d3abcc2256e67cd361cb864e483c"
+        },
+        "nonvacuity": "The first conjunct requires a model with a nonzero admissible state attaining the lower endpoint. The fixed declaration supplies lifted quaternions and singleton Dirac spaces with constant unit frame vectors.",
+        "preparer": "site-publication-097d66ff5ef69d54b9dd159637bb2c0fdc6ad85d",
+        "reviewer": "site-review-1rnE2qtqA4EfnxwcMRMQnEFs-h85Z-hMCKItsKsuN2c",
+        "source_sha256": "461dafb60f00e4c33a702c56de8ee1b22a540336d3bf4f08ded2b85b713faa3a",
+        "target_digest": "69ae2ad980397c2d781dac98ae9fc43df3b9209dacbd20cca213757f703f5a67"
+      },
       "source": {
         "authors": [
           "K. Mahesh Krishna"
@@ -34,7 +58,7 @@
         "revision": "097d66ff5ef69d54b9dd159637bb2c0fdc6ad85d",
         "sha256": "461dafb60f00e4c33a702c56de8ee1b22a540336d3bf4f08ded2b85b713faa3a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "69ae2ad980397c2d781dac98ae9fc43df3b9209dacbd20cca213757f703f5a67"
     }
   }
