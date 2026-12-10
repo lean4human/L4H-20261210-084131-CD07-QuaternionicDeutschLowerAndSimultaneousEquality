@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-084131-CD07-QuaternionicDeutschLowerAndSimultaneousEquality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an admissible state $x$, set $u=x\\|x\\|^{-1}$ by right multiplication by the inverse real norm. Put $p_\\alpha=|\\langle\\tau_\\alpha,u\\rangle|^2$ and $q_\\beta=|\\langle\\omega_\\beta,u\\rangle|^2$, and define the continuous Shannon entropies by\n$$\nS_\\tau(x)=\\int_\\Omega -p_\\alpha\\log p_\\alpha\\,d\\mu(\\alpha),\\qquad\nS_\\omega(x)=\\int_\\Delta -q_\\beta\\log q_\\beta\\,d\\nu(\\beta).\n$$\nUse natural logarithms and allow infinite entropy. Write $c=\\sup_{\\alpha\\in\\Omega,\\,\\beta\\in\\Delta}|\\langle\\tau_\\alpha,\\omega_\\beta\\rangle|$, taking the supremum over every index pair.\n\nShow that for every pair of frames and every admissible state, the Deutsch lower bound in (11) is attained,\n$$\nS_\\tau(x)+S_\\omega(x)=-2\\log\\!\\left(\\frac{1+c}{2}\\right),\n$$\nif and only if $\\dim_{\\mathbb H}\\mathcal Q=1$, $\\|\\tau_\\alpha\\|=1$ for $\\mu$-almost every $\\alpha$, and $\\|\\omega_\\beta\\|=1$ for $\\nu$-almost every $\\beta$. Whenever the lower bound is attained, the whole chain attains equality, with $\\mu(\\Omega)=\\nu(\\Delta)=c=1$ and $S_\\tau(x)=S_\\omega(x)=0$.\n\nShow that a frame pair admits some admissible state attaining the lower bound exactly when the rank-one and almost-everywhere unit-norm conditions hold and every frame vector in both families is nonzero, including at indices in measure-zero sets. Show also that at least one frame pair and state realizing equality exist.",
+          "title": "Lower and Simultaneous Equality in the Quaternionic Deutsch Entropic Uncertainty Principle",
+          "value": "Equality forces quaternionic rank one and unit frame norms almost everywhere. Which pairs can realize equality also depends on nonzero frame vectors at every index, including indices in measure-zero sets."
+        },
+        "zh": {
+          "statement": "对于可容许状态 $x$，用范数的实数倒数右乘，令 $u=x\\|x\\|^{-1}$。记 $p_\\alpha=|\\langle\\tau_\\alpha,u\\rangle|^2$、$q_\\beta=|\\langle\\omega_\\beta,u\\rangle|^2$，定义连续 Shannon 熵\n$$\nS_\\tau(x)=\\int_\\Omega -p_\\alpha\\log p_\\alpha\\,d\\mu(\\alpha),\\qquad\nS_\\omega(x)=\\int_\\Delta -q_\\beta\\log q_\\beta\\,d\\nu(\\beta).\n$$\n取自然对数，允许熵为无穷大。记 $c=\\sup_{\\alpha\\in\\Omega,\\,\\beta\\in\\Delta}|\\langle\\tau_\\alpha,\\omega_\\beta\\rangle|$，其中上确界遍历所有指标对。\n\n证明对每对标架和每个可容许状态，式 (11) 的 Deutsch 下界取等\n$$\nS_\\tau(x)+S_\\omega(x)=-2\\log\\!\\left(\\frac{1+c}{2}\\right)\n$$\n当且仅当 $\\dim_{\\mathbb H}\\mathcal Q=1$，$\\|\\tau_\\alpha\\|=1$ 对 $\\mu$-几乎处处的 $\\alpha$ 成立，且 $\\|\\omega_\\beta\\|=1$ 对 $\\nu$-几乎处处的 $\\beta$ 成立。每当下界取等，整条不等式链同时取等，此时 $\\mu(\\Omega)=\\nu(\\Delta)=c=1$，且 $S_\\tau(x)=S_\\omega(x)=0$。\n\n证明一对标架存在使 Deutsch 下界取等的可容许状态，当且仅当上述秩一和几乎处处单位范数条件成立，且两族标架向量在每个指标处均非零，包括零测集中的指标。再证明至少存在一对标架及一个状态实现取等。",
+          "title": "四元数 Deutsch 熵不确定性原理的下界取等与同时取等",
+          "value": "取等条件将四元数 Hilbert 空间约束为秩一，并要求标架向量几乎处处为单位向量。标架对能否实现取等，还取决于每个指标处的标架向量是否非零，包括零测集中的指标。"
+        }
+      },
+      "source": {
+        "authors": [
+          "K. Mahesh Krishna"
+        ],
+        "locator": "§2, Question 2.12, p. 12, restricted to lower and simultaneous equality in equation (11), Theorem 2.9, p. 11. The frame and entropy definitions are on p. 10, and Definition 1.9 spans pp. 4–5.",
+        "path": "README.md",
+        "prior_credit": "K. Mahesh Krishna states equation (11) and asks Question 2.12. TrureTuring’s fixed declaration QuaternionicDeutschEquality.result supplies the lower and simultaneous equality classification, the frame-pair criterion and an equality model.",
+        "revision": "097d66ff5ef69d54b9dd159637bb2c0fdc6ad85d",
+        "sha256": "461dafb60f00e4c33a702c56de8ee1b22a540336d3bf4f08ded2b85b713faa3a"
+      },
+      "state": "preparing",
+      "target_digest": "69ae2ad980397c2d781dac98ae9fc43df3b9209dacbd20cca213757f703f5a67"
+    }
+  }
 }
