@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mathcal Q$ be a right Hilbert space over the quaternions $\\mathbb H$, complete in its inner-product norm. The inner product is right linear in the second variable. Let $(\\Omega,\\mu)$ and $(\\Delta,\\nu)$ be measure spaces",
+      "id": "right-hilbert-and-measure-spaces",
+      "lean_fragment": "  ∀ (Q : Type u) (_ : NormedAddCommGroup Q) (_ : Module ℍᵐᵒᵖ Q)\n    (_ : CompleteSpace Q) (h : QuaternionicDeutschTarget.RightHilbert Q)\n    (Ω : Type v) (Δ : Type w) (_ : MeasurableSpace Ω) (_ : MeasurableSpace Δ)\n    (μ : Measure Ω) (ν : Measure Δ) (τ : Ω → Q) (ω : Δ → Q),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal Q$ be a right Hilbert space over the quaternions $\\mathbb H$, complete in its inner-product norm. The inner product is right linear in the second variable. Let $(\\Omega,\\mu)$ and $(\\Delta,\\nu)$ be measure spaces and let $(\\tau_\\alpha)_{\\alpha\\in\\Omega}$ and $(\\omega_\\beta)_{\\beta\\in\\Delta}$ be continuous Parseval frames for $\\mathcal Q$. For each $y\\in\\mathcal Q$, the coefficient maps are measurable and satisfy\n$$\n\\int_\\Omega |\\langle\\tau_\\alpha,y\\rangle|^2\\,d\\mu(\\alpha)=\\|y\\|^2\n=\\int_\\Delta |\\langle\\omega_\\beta,y\\rangle|^2\\,d\\nu(\\beta).\n$$",
+      "id": "continuous-parseval",
+      "lean_fragment": "def QuaternionicDeutschTarget.ContinuousParseval\n    (h : QuaternionicDeutschTarget.RightHilbert Q) (μ : Measure Ω) (τ : Ω → Q) : Prop :=\n  letI : MeasurableSpace ℍ := borel ℍ\n  (∀ x : Q, Measurable (fun α : Ω => h.inner (τ α) x)) ∧\n    ∀ x : Q, (∫⁻ α : Ω, ENNReal.ofReal (‖h.inner (τ α) x‖ ^ 2) ∂μ) =\n      ENNReal.ofReal (‖x‖ ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume $\\|\\tau_\\alpha\\|\\le 1$ for every $\\alpha$ and $\\|\\omega_\\beta\\|\\le 1$ for every $\\beta$.",
+      "id": "pointwise-one-boundedness",
+      "lean_fragment": "def QuaternionicDeutschTarget.OneBounded (τ : Ω → Q) : Prop :=\n  ∀ α : Ω, ‖τ α‖ ≤ 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A state $x$ is admissible if $x\\ne 0$ and both $\\langle\\tau_\\alpha,x\\rangle\\ne 0$ and $\\langle\\omega_\\beta,x\\rangle\\ne 0$ hold at every index of the respective frames.",
+      "id": "admissible-states",
+      "lean_fragment": "    (∀ x : Q, x ≠ 0 → x ∈ QuaternionicDeutschTarget.EntropyDomain h τ →\n      x ∈ QuaternionicDeutschTarget.EntropyDomain h ω →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an admissible state $x$, set $u=x\\|x\\|^{-1}$ by right multiplication by the inverse real norm. Put $p_\\alpha=|\\langle\\tau_\\alpha,u\\rangle|^2$ and $q_\\beta=|\\langle\\omega_\\beta,u\\rangle|^2$, and define the continuous Shannon entropies by\n$$\nS_\\tau(x)=\\int_\\Omega -p_\\alpha\\log p_\\alpha\\,d\\mu(\\alpha),\\qquad\nS_\\omega(x)=\\int_\\Delta -q_\\beta\\log q_\\beta\\,d\\nu(\\beta).\n$$\nUse natural logarithms and allow infinite entropy.",
+      "id": "normalization-and-entropy",
+      "lean_fragment": "noncomputable def QuaternionicDeutschTarget.unitVector (x : Q) : Q :=\n  (MulOpposite.op ((‖x‖⁻¹ : ℝ) : ℍ)) • x\n\nnoncomputable def QuaternionicDeutschTarget.density\n    (h : QuaternionicDeutschTarget.RightHilbert Q) (τ : Ω → Q) (x : Q) (α : Ω) : ℝ :=\n  ‖h.inner (τ α) (QuaternionicDeutschTarget.unitVector x)‖ ^ 2\n\n/-- The nonnegative integral retains infinite entropy. -/\nnoncomputable def QuaternionicDeutschTarget.entropy\n    (h : QuaternionicDeutschTarget.RightHilbert Q) (μ : Measure Ω) (τ : Ω → Q) (x : Q) : ℝ≥0∞ :=\n  ∫⁻ α : Ω, ENNReal.ofReal\n    (-(QuaternionicDeutschTarget.density h τ x α) * Real.log (QuaternionicDeutschTarget.density h τ x α)) ∂μ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $c=\\sup_{\\alpha\\in\\Omega,\\,\\beta\\in\\Delta}|\\langle\\tau_\\alpha,\\omega_\\beta\\rangle|$, taking the supremum over every index pair.\n\nShow that for every pair of frames and every admissible state, the Deutsch lower bound in (11) is attained,\n$$\nS_\\tau(x)+S_\\omega(x)=-2\\log\\!\\left(\\frac{1+c}{2}\\right),\n$$",
+      "id": "overlap-and-lower-endpoint",
+      "lean_fragment": "noncomputable def QuaternionicDeutschTarget.overlap\n    (h : QuaternionicDeutschTarget.RightHilbert Q) (τ : Ω → Q) (ω : Δ → Q) : ℝ :=\n  sSup (Set.range (fun z : Ω × Δ => ‖h.inner (τ z.1) (ω z.2)‖))\n\nnoncomputable def QuaternionicDeutschTarget.deutschEndpoint\n    (h : QuaternionicDeutschTarget.RightHilbert Q) (τ : Ω → Q) (ω : Δ → Q) : ℝ≥0∞ :=\n  ENNReal.ofReal (-2 * Real.log ((1 + QuaternionicDeutschTarget.overlap h τ ω) / 2))\n\ndef QuaternionicDeutschTarget.lowerEquality\n    (h : QuaternionicDeutschTarget.RightHilbert Q) (μ : Measure Ω) (ν : Measure Δ)\n    (τ : Ω → Q) (ω : Δ → Q) (x : Q) : Prop :=\n  QuaternionicDeutschTarget.entropy h μ τ x + QuaternionicDeutschTarget.entropy h ν ω x =\n    QuaternionicDeutschTarget.deutschEndpoint h τ ω",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that for every pair of frames and every admissible state, the Deutsch lower bound in (11) is attained,\n$$\nS_\\tau(x)+S_\\omega(x)=-2\\log\\!\\left(\\frac{1+c}{2}\\right),\n$$\nif and only if $\\dim_{\\mathbb H}\\mathcal Q=1$, $\\|\\tau_\\alpha\\|=1$ for $\\mu$-almost every $\\alpha$, and $\\|\\omega_\\beta\\|=1$ for $\\nu$-almost every $\\beta$.",
+      "id": "statewise-rigidity",
+      "lean_fragment": "    (∀ x : Q, x ≠ 0 → x ∈ QuaternionicDeutschTarget.EntropyDomain h τ →\n      x ∈ QuaternionicDeutschTarget.EntropyDomain h ω →\n      (QuaternionicDeutschTarget.lowerEquality h μ ν τ ω x ↔\n        QuaternionicDeutschTarget.rigid μ ν τ ω) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Whenever the lower bound is attained, the whole chain attains equality, with $\\mu(\\Omega)=\\nu(\\Delta)=c=1$ and $S_\\tau(x)=S_\\omega(x)=0$.",
+      "id": "simultaneous-chain-equality",
+      "lean_fragment": "      (QuaternionicDeutschTarget.lowerEquality h μ ν τ ω x →\n        QuaternionicDeutschTarget.simultaneousEquality h μ ν τ ω x)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that a frame pair admits some admissible state attaining the lower bound exactly when the rank-one and almost-everywhere unit-norm conditions hold and every frame vector in both families is nonzero, including at indices in measure-zero sets.",
+      "id": "pairwise-existence",
+      "lean_fragment": "    ((∃ x : Q, x ≠ 0 ∧ x ∈ QuaternionicDeutschTarget.EntropyDomain h τ ∧\n        x ∈ QuaternionicDeutschTarget.EntropyDomain h ω ∧\n        QuaternionicDeutschTarget.lowerEquality h μ ν τ ω x) ↔\n      QuaternionicDeutschTarget.rigid μ ν τ ω ∧ (∀ α : Ω, τ α ≠ 0) ∧ (∀ β : Δ, ω β ≠ 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show also that at least one frame pair and state realizing equality exist.",
+      "id": "equality-model",
+      "lean_fragment": "def QuaternionicDeutschTarget.equalityModelExists : Prop :=\n  ∃ (Q : Type u) (_ : NormedAddCommGroup Q) (_ : Module ℍᵐᵒᵖ Q)\n    (_ : CompleteSpace Q) (h : QuaternionicDeutschTarget.RightHilbert Q)\n    (Ω : Type v) (Δ : Type w) (_ : MeasurableSpace Ω) (_ : MeasurableSpace Δ)\n    (μ : Measure Ω) (ν : Measure Δ) (τ : Ω → Q) (ω : Δ → Q) (x : Q),\n    QuaternionicDeutschTarget.ContinuousParseval h μ τ ∧ QuaternionicDeutschTarget.ContinuousParseval h ν ω ∧\n    QuaternionicDeutschTarget.OneBounded τ ∧ QuaternionicDeutschTarget.OneBounded ω ∧ x ≠ 0 ∧\n    x ∈ QuaternionicDeutschTarget.EntropyDomain h τ ∧\n    x ∈ QuaternionicDeutschTarget.EntropyDomain h ω ∧\n    QuaternionicDeutschTarget.lowerEquality h μ ν τ ω x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-097d66ff5ef69d54b9dd159637bb2c0fdc6ad85d",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states statewise lower equality rigidity, the resulting simultaneous equality of the whole chain, the pairwise existence criterion and a concrete realization.",
+      "credit": "K. Mahesh Krishna gives the inequality and poses Question 2.12 in arXiv:2610.35881v1. The fixed TrureTuring theorem QuaternionicDeutschEquality.result supplies the lower and simultaneous equality classification and the model.",
+      "motivation": "Krishna asks which continuous quaternionic Parseval frame pairs attain equality in the Deutsch entropy chain. The lower link tests how sharp its bound is and how pointwise admissibility interacts with equality.",
+      "statement": "For an admissible state $x$, set $u=x\\|x\\|^{-1}$ by right multiplication by the inverse real norm. Put $p_\\alpha=|\\langle\\tau_\\alpha,u\\rangle|^2$ and $q_\\beta=|\\langle\\omega_\\beta,u\\rangle|^2$, and define the continuous Shannon entropies by\n$$\nS_\\tau(x)=\\int_\\Omega -p_\\alpha\\log p_\\alpha\\,d\\mu(\\alpha),\\qquad\nS_\\omega(x)=\\int_\\Delta -q_\\beta\\log q_\\beta\\,d\\nu(\\beta).\n$$\nUse natural logarithms and allow infinite entropy. Write $c=\\sup_{\\alpha\\in\\Omega,\\,\\beta\\in\\Delta}|\\langle\\tau_\\alpha,\\omega_\\beta\\rangle|$, taking the supremum over every index pair.\n\nShow that for every pair of frames and every admissible state, the Deutsch lower bound in (11) is attained,\n$$\nS_\\tau(x)+S_\\omega(x)=-2\\log\\!\\left(\\frac{1+c}{2}\\right),\n$$\nif and only if $\\dim_{\\mathbb H}\\mathcal Q=1$, $\\|\\tau_\\alpha\\|=1$ for $\\mu$-almost every $\\alpha$, and $\\|\\omega_\\beta\\|=1$ for $\\nu$-almost every $\\beta$. Whenever the lower bound is attained, the whole chain attains equality, with $\\mu(\\Omega)=\\nu(\\Delta)=c=1$ and $S_\\tau(x)=S_\\omega(x)=0$.\n\nShow that a frame pair admits some admissible state attaining the lower bound exactly when the rank-one and almost-everywhere unit-norm conditions hold and every frame vector in both families is nonzero, including at indices in measure-zero sets. Show also that at least one frame pair and state realizing equality exist.",
+      "title": "Lower and Simultaneous Equality in the Quaternionic Deutsch Entropic Uncertainty Principle"
+    },
+    "zh": {
+      "contribution": "冻结命题刻画每个可容许状态在 Deutsch 下界处取等的充要条件，给出整链同时取等的数值，判定哪些标架对存在取等状态，并要求一个实现例。",
+      "credit": "不等式与问题 2.12 归于 K. Mahesh Krishna，见 arXiv:2610.35881v1。下界取等和整链同时取等的分类、标架对判据与实现例由 TrureTuring 的固定声明 QuaternionicDeutschEquality.result 给出。",
+      "motivation": "Krishna 在四元数 Hilbert 空间的连续 Parseval 标架上提出 Deutsch 熵不等式链的取等问题。下界取等同时涉及空间秩一、标架向量几乎处处为单位向量和状态的逐指标可容许性。",
+      "statement": "对于可容许状态 $x$，用范数的实数倒数右乘，令 $u=x\\|x\\|^{-1}$。记 $p_\\alpha=|\\langle\\tau_\\alpha,u\\rangle|^2$、$q_\\beta=|\\langle\\omega_\\beta,u\\rangle|^2$，定义连续 Shannon 熵\n$$\nS_\\tau(x)=\\int_\\Omega -p_\\alpha\\log p_\\alpha\\,d\\mu(\\alpha),\\qquad\nS_\\omega(x)=\\int_\\Delta -q_\\beta\\log q_\\beta\\,d\\nu(\\beta).\n$$\n取自然对数，允许熵为无穷大。记 $c=\\sup_{\\alpha\\in\\Omega,\\,\\beta\\in\\Delta}|\\langle\\tau_\\alpha,\\omega_\\beta\\rangle|$，其中上确界遍历所有指标对。\n\n证明对每对标架和每个可容许状态，式 (11) 的 Deutsch 下界取等\n$$\nS_\\tau(x)+S_\\omega(x)=-2\\log\\!\\left(\\frac{1+c}{2}\\right)\n$$\n当且仅当 $\\dim_{\\mathbb H}\\mathcal Q=1$，$\\|\\tau_\\alpha\\|=1$ 对 $\\mu$-几乎处处的 $\\alpha$ 成立，且 $\\|\\omega_\\beta\\|=1$ 对 $\\nu$-几乎处处的 $\\beta$ 成立。每当下界取等，整条不等式链同时取等，此时 $\\mu(\\Omega)=\\nu(\\Delta)=c=1$，且 $S_\\tau(x)=S_\\omega(x)=0$。\n\n证明一对标架存在使 Deutsch 下界取等的可容许状态，当且仅当上述秩一和几乎处处单位范数条件成立，且两族标架向量在每个指标处均非零，包括零测集中的指标。再证明至少存在一对标架及一个状态实现取等。",
+      "title": "四元数 Deutsch 熵不确定性原理的下界取等与同时取等"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-084131-CD07-QuaternionicDeutschLowerAndSimultaneousEquality",
+  "review_scope": {
+    "boundary_cases": "Zero coefficients at any index obstruct admissibility, including at null indices. Norm one in the rigidity statement is almost everywhere for each measure. A nonzero Parseval state forces each index set to be nonempty.",
+    "correspondence": {
+      "conclusion": "For each admissible state lower equality is equivalent to rank one and almost-everywhere unit frame norms. It yields both masses and the overlap equal to one and each entropy equal to zero. A pair admits such a state precisely under rigidity and everywhere nonzero frame vectors, and the target requires a realization.",
+      "correspondence": "The right action uses the opposite quaternionic module. Two applications of the same frame and entropy definitions preserve their respective measures. The universal, pairwise existential and model clauses follow the same order of logical dependence as the frozen exposition.",
+      "definitions": "Definition 1.9 on pp. 4–5 fixes the right Hilbert structure. Page 5 gives real right division, and p. 10 gives the Parseval, pointwise norm and Shannon entropy conventions.",
+      "hypotheses": "The carrier is complete, the two measure spaces are arbitrary, each family is a measurable continuous Parseval frame with pointwise norm at most one, and state admissibility is pointwise in both families.",
+      "reviewer": "site-review-1rnE2qtqA4EfnxwcMRMQnEFs-h85Z-hMCKItsKsuN2c",
+      "scope": "The source question spans the chain. This registration covers its middle link and whole-chain simultaneous equality. The first link in isolation, the terminal scalar endpoint in isolation, and the later Kraus and Crouzeix questions have independent coordinates.",
+      "source_statement": "Question 2.12 on p. 12 asks which frame pairs attain equality in Theorem 2.9, equation (11), on p. 11. The registered proposition specifies the Deutsch lower link and simultaneous equality."
+    },
+    "dependencies": "The frozen Lean target declares the quaternionic inner-product structure over Mathlib and uses Mathlib measures and rank. The solution wrapper separately invokes the pinned upstream theorem and is subject to repository CI.",
+    "domains": "The three universe parameters permit arbitrary complete right quaternionic carriers and two independent measured index types. The integrals are nonnegative and retain infinite entropy.",
+    "nonvacuity": "The first conjunct requires a model with a nonzero admissible state attaining the lower endpoint. The fixed declaration supplies lifted quaternions and singleton Dirac spaces with constant unit frame vectors.",
+    "preparer": "site-publication-097d66ff5ef69d54b9dd159637bb2c0fdc6ad85d",
+    "reviewer": "site-review-1rnE2qtqA4EfnxwcMRMQnEFs-h85Z-hMCKItsKsuN2c",
+    "source_sha256": "461dafb60f00e4c33a702c56de8ee1b22a540336d3bf4f08ded2b85b713faa3a",
+    "target_digest": "69ae2ad980397c2d781dac98ae9fc43df3b9209dacbd20cca213757f703f5a67"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "K. Mahesh Krishna"
+    ],
+    "locator": "§2, Question 2.12, p. 12, restricted to lower and simultaneous equality in equation (11), Theorem 2.9, p. 11. The frame and entropy definitions are on p. 10, and Definition 1.9 spans pp. 4–5.",
+    "path": "README.md",
+    "prior_credit": "K. Mahesh Krishna states equation (11) and asks Question 2.12. TrureTuring’s fixed declaration QuaternionicDeutschEquality.result supplies the lower and simultaneous equality classification, the frame-pair criterion and an equality model.",
+    "revision": "097d66ff5ef69d54b9dd159637bb2c0fdc6ad85d",
+    "sha256": "461dafb60f00e4c33a702c56de8ee1b22a540336d3bf4f08ded2b85b713faa3a"
+  },
+  "source_digest": "461dafb60f00e4c33a702c56de8ee1b22a540336d3bf4f08ded2b85b713faa3a",
+  "sources": {
+    "README.md": {
+      "sha256": "461dafb60f00e4c33a702c56de8ee1b22a540336d3bf4f08ded2b85b713faa3a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Quaternion\nimport Mathlib.MeasureTheory.Integral.Lebesgue.Add\nimport Mathlib.MeasureTheory.Function.SpecialFunctions.Basic\n\nopen MeasureTheory\nopen scoped Quaternion ENNReal\n\nuniverse u v w\n\n/-- Definition 1.9. Completeness for the given norm is required in the target. -/\nstructure QuaternionicDeutschTarget.RightHilbert\n    (Q : Type u) [NormedAddCommGroup Q] [Module ℍᵐᵒᵖ Q] where\n  inner : Q → Q → ℍ\n  self_real : ∀ x : Q, inner x x = ((inner x x).re : ℍ)\n  self_nonneg : ∀ x : Q, 0 ≤ (inner x x).re\n  definite : ∀ x : Q, inner x x = 0 → x = 0\n  add_left : ∀ x y z : Q, inner (x + y) z = inner x z + inner y z\n  right_linear : ∀ (x y : Q) (q : ℍ),\n    inner x ((MulOpposite.op q) • y) = inner x y * q\n  conjugate_symmetry : ∀ x y : Q, inner x y = star (inner y x)\n  norm_eq : ∀ x : Q, ‖x‖ = Real.sqrt (inner x x).re\n\nvariable {Q : Type u} [NormedAddCommGroup Q] [Module ℍᵐᵒᵖ Q]\nvariable {Ω : Type v} {Δ : Type w} [MeasurableSpace Ω] [MeasurableSpace Δ]\n\n/-- Definition 2.7, using the Borel measurable space on the quaternions. -/\ndef QuaternionicDeutschTarget.ContinuousParseval\n    (h : QuaternionicDeutschTarget.RightHilbert Q) (μ : Measure Ω) (τ : Ω → Q) : Prop :=\n  letI : MeasurableSpace ℍ := borel ℍ\n  (∀ x : Q, Measurable (fun α : Ω => h.inner (τ α) x)) ∧\n    ∀ x : Q, (∫⁻ α : Ω, ENNReal.ofReal (‖h.inner (τ α) x‖ ^ 2) ∂μ) =\n      ENNReal.ofReal (‖x‖ ^ 2)\n\n/-- Definition 2.8 requires a norm bound at every index. -/\ndef QuaternionicDeutschTarget.OneBounded (τ : Ω → Q) : Prop :=\n  ∀ α : Ω, ‖τ α‖ ≤ 1\n\ndef QuaternionicDeutschTarget.EntropyDomain\n    (h : QuaternionicDeutschTarget.RightHilbert Q) (τ : Ω → Q) : Set Q :=\n  {x : Q | ∀ α : Ω, h.inner (τ α) x ≠ 0}\n\nnoncomputable def QuaternionicDeutschTarget.unitVector (x : Q) : Q :=\n  (MulOpposite.op ((‖x‖⁻¹ : ℝ) : ℍ)) • x\n\nnoncomputable def QuaternionicDeutschTarget.density\n    (h : QuaternionicDeutschTarget.RightHilbert Q) (τ : Ω → Q) (x : Q) (α : Ω) : ℝ :=\n  ‖h.inner (τ α) (QuaternionicDeutschTarget.unitVector x)‖ ^ 2\n\n/-- The nonnegative integral retains infinite entropy. -/\nnoncomputable def QuaternionicDeutschTarget.entropy\n    (h : QuaternionicDeutschTarget.RightHilbert Q) (μ : Measure Ω) (τ : Ω → Q) (x : Q) : ℝ≥0∞ :=\n  ∫⁻ α : Ω, ENNReal.ofReal\n    (-(QuaternionicDeutschTarget.density h τ x α) * Real.log (QuaternionicDeutschTarget.density h τ x α)) ∂μ\n\n/-- Equation (11) takes the pointwise supremum over all index pairs. -/\nnoncomputable def QuaternionicDeutschTarget.overlap\n    (h : QuaternionicDeutschTarget.RightHilbert Q) (τ : Ω → Q) (ω : Δ → Q) : ℝ :=\n  sSup (Set.range (fun z : Ω × Δ => ‖h.inner (τ z.1) (ω z.2)‖))\n\nnoncomputable def QuaternionicDeutschTarget.deutschEndpoint\n    (h : QuaternionicDeutschTarget.RightHilbert Q) (τ : Ω → Q) (ω : Δ → Q) : ℝ≥0∞ :=\n  ENNReal.ofReal (-2 * Real.log ((1 + QuaternionicDeutschTarget.overlap h τ ω) / 2))\n\ndef QuaternionicDeutschTarget.lowerEquality\n    (h : QuaternionicDeutschTarget.RightHilbert Q) (μ : Measure Ω) (ν : Measure Δ)\n    (τ : Ω → Q) (ω : Δ → Q) (x : Q) : Prop :=\n  QuaternionicDeutschTarget.entropy h μ τ x + QuaternionicDeutschTarget.entropy h ν ω x =\n    QuaternionicDeutschTarget.deutschEndpoint h τ ω\n\ndef QuaternionicDeutschTarget.rigid\n    (μ : Measure Ω) (ν : Measure Δ) (τ : Ω → Q) (ω : Δ → Q) : Prop :=\n  Module.rank ℍᵐᵒᵖ Q = 1 ∧ (∀ᵐ α ∂μ, ‖τ α‖ = 1) ∧ (∀ᵐ β ∂ν, ‖ω β‖ = 1)\n\n/-- At simultaneous equality both masses and the overlap are one and both entropies are zero. -/\ndef QuaternionicDeutschTarget.simultaneousEquality\n    (h : QuaternionicDeutschTarget.RightHilbert Q) (μ : Measure Ω) (ν : Measure Δ)\n    (τ : Ω → Q) (ω : Δ → Q) (x : Q) : Prop :=\n  μ Set.univ = 1 ∧ ν Set.univ = 1 ∧ QuaternionicDeutschTarget.overlap h τ ω = 1 ∧\n    QuaternionicDeutschTarget.entropy h μ τ x = 0 ∧ QuaternionicDeutschTarget.entropy h ν ω x = 0\n\ndef QuaternionicDeutschTarget.equalityModelExists : Prop :=\n  ∃ (Q : Type u) (_ : NormedAddCommGroup Q) (_ : Module ℍᵐᵒᵖ Q)\n    (_ : CompleteSpace Q) (h : QuaternionicDeutschTarget.RightHilbert Q)\n    (Ω : Type v) (Δ : Type w) (_ : MeasurableSpace Ω) (_ : MeasurableSpace Δ)\n    (μ : Measure Ω) (ν : Measure Δ) (τ : Ω → Q) (ω : Δ → Q) (x : Q),\n    QuaternionicDeutschTarget.ContinuousParseval h μ τ ∧ QuaternionicDeutschTarget.ContinuousParseval h ν ω ∧\n    QuaternionicDeutschTarget.OneBounded τ ∧ QuaternionicDeutschTarget.OneBounded ω ∧ x ≠ 0 ∧\n    x ∈ QuaternionicDeutschTarget.EntropyDomain h τ ∧\n    x ∈ QuaternionicDeutschTarget.EntropyDomain h ω ∧\n    QuaternionicDeutschTarget.lowerEquality h μ ν τ ω x\n\n/-- Krishna, arXiv:2610.35881v1, Question 2.12, lower and simultaneous equality in (11). -/\ndef wishpool_target_prop : Prop :=\n  QuaternionicDeutschTarget.equalityModelExists.{u,v,w} ∧\n  ∀ (Q : Type u) (_ : NormedAddCommGroup Q) (_ : Module ℍᵐᵒᵖ Q)\n    (_ : CompleteSpace Q) (h : QuaternionicDeutschTarget.RightHilbert Q)\n    (Ω : Type v) (Δ : Type w) (_ : MeasurableSpace Ω) (_ : MeasurableSpace Δ)\n    (μ : Measure Ω) (ν : Measure Δ) (τ : Ω → Q) (ω : Δ → Q),\n    QuaternionicDeutschTarget.ContinuousParseval h μ τ → QuaternionicDeutschTarget.ContinuousParseval h ν ω →\n    QuaternionicDeutschTarget.OneBounded τ → QuaternionicDeutschTarget.OneBounded ω →\n    (∀ x : Q, x ≠ 0 → x ∈ QuaternionicDeutschTarget.EntropyDomain h τ →\n      x ∈ QuaternionicDeutschTarget.EntropyDomain h ω →\n      (QuaternionicDeutschTarget.lowerEquality h μ ν τ ω x ↔\n        QuaternionicDeutschTarget.rigid μ ν τ ω) ∧\n      (QuaternionicDeutschTarget.lowerEquality h μ ν τ ω x →\n        QuaternionicDeutschTarget.simultaneousEquality h μ ν τ ω x)) ∧\n    ((∃ x : Q, x ≠ 0 ∧ x ∈ QuaternionicDeutschTarget.EntropyDomain h τ ∧\n        x ∈ QuaternionicDeutschTarget.EntropyDomain h ω ∧\n        QuaternionicDeutschTarget.lowerEquality h μ ν τ ω x) ↔\n      QuaternionicDeutschTarget.rigid μ ν τ ω ∧ (∀ α : Ω, τ α ≠ 0) ∧ (∀ β : Δ, ω β ≠ 0))\n",
+    "state": "preparing",
+    "target_digest": "69ae2ad980397c2d781dac98ae9fc43df3b9209dacbd20cca213757f703f5a67"
+  },
+  "target_id": "proposition"
+}
