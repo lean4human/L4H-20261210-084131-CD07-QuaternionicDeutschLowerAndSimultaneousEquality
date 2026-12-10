@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both measure spaces are arbitrary and the carrier may be zero. Neither positive total mass nor a nonzero vector is assumed at frame-pair level.",
+      "clause": "right-hilbert-and-measure-spaces",
+      "conclusion": "The frame conclusions hold in this arbitrary complete right quaternionic setting, with the same carrier used by both frames.",
+      "definitions": "Definition 1.9 supplies the inner-product laws. The opposite-algebra module encodes a right action, and RightHilbert identifies the given norm with the square root of the real self-product.",
+      "dependencies": "The scalar and module structures come from Mathlib, with the quaternionic inner-product laws declared explicitly in Target.lean.",
+      "hypotheses": "The normed additive group, right quaternionic module, inner-product data and CompleteSpace are provided for each carrier before the two frame premises.",
+      "nonvacuity": "The separate equalityModelExists conjunct supplies a concrete complete quaternionic line with two singleton Dirac spaces.",
+      "quantifiers": "The target ranges over every carrier Q and every choice of the two index spaces, their measurable structures and measures.",
+      "scope_and_credit": "These domains are Krishna’s Definition 1.9 on pp. 4–5 and Question 2.12 on p. 12. The equality classification is credited to the fixed TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At y = 0 the identities have zero on both sides. For arbitrary y the finite squared norm forces each Parseval integral to be finite.",
+      "clause": "continuous-parseval",
+      "conclusion": "The common squared norm in the displayed chain is the right-hand side of each separate Lean identity.",
+      "definitions": "ContinuousParseval uses the Borel measurable structure of the normed quaternions, and identifies the nonnegative integral of the squared modulus with the squared norm.",
+      "dependencies": "Mathlib Measurable and the nonnegative Lebesgue integral implement Definition 2.7 without requiring finite total mass.",
+      "hypotheses": "Both frame premises are supplied independently under the same inner product, one with measure μ and one with measure ν.",
+      "nonvacuity": "The frame premises hold in the recorded singleton Dirac model, where both coefficient maps are constant on their index sets.",
+      "quantifiers": "For each test vector y the two coefficient maps are measurable and the two Parseval identities hold on their respective index spaces.",
+      "scope_and_credit": "Krishna gives the continuous Parseval definition on p. 10. Both families are the ones in Theorem 2.9 and Question 2.12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Indices in null sets are included. Vectors of norm strictly below one are allowed by this hypothesis.",
+      "clause": "pointwise-one-boundedness",
+      "conclusion": "The equality conclusions are restricted to the pointwise 1-bounded frames specified by Definition 2.8.",
+      "definitions": "OneBounded expresses exactly a vector norm at most one for each individual index of a frame family.",
+      "dependencies": "The norm in each bound is the same given norm tied to the inner product by RightHilbert.norm_eq.",
+      "hypotheses": "The proposition assumes OneBounded separately for τ and ω after their continuous Parseval hypotheses.",
+      "nonvacuity": "The singleton model uses a unit quaternion at the only index of each frame and therefore meets both bounds.",
+      "quantifiers": "Each bound is universal over the indices of its own family, with α ranging over Ω and β over Δ.",
+      "scope_and_credit": "The pointwise inequality is Krishna’s Definition 2.8 on p. 10. Almost-everywhere unit norm belongs to the later equality criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero vector at even one null index prevents any admissible state for that family. The nonzero-state condition also handles vacuous index domains.",
+      "clause": "admissible-states",
+      "conclusion": "Each admissible state is in scope for the equality biconditional and the lower-to-simultaneous implication.",
+      "definitions": "EntropyDomain is the set of vectors with every quaternionic coefficient nonzero, matching the source sets Qτ and Qω.",
+      "dependencies": "EntropyDomain uses h.inner (τ α) x as in Definition 2.7. The real right-division convention appears on p. 5.",
+      "hypotheses": "The explicit x ≠ 0 licenses division by the real norm. Membership in both entropy domains preserves both every-index requirements.",
+      "nonvacuity": "The pair-level existence assertion provides the condition for the domain to contain a lower-equality state. The independent model supplies such a state.",
+      "quantifiers": "The state clause ranges over all x and assumes every coefficient of x is nonzero in each family individually.",
+      "scope_and_credit": "The entropy domain is from Krishna on p. 10. The frozen statement specifies the nonzero domain of the normalization used in (11).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A density of one gives zero contribution. The nonnegative extended integral preserves infinite entropy under the stated pointwise bounds.",
+      "clause": "normalization-and-entropy",
+      "conclusion": "The displayed integrals are the two instantiations of entropy, with τ and μ on Ω and ω and ν on Δ.",
+      "definitions": "The real inverse norm acts on the right. The density is squared quaternionic modulus, and entropy integrates its negative product with the natural logarithm.",
+      "dependencies": "Target.lean uses the opposite quaternionic action, Real.log and the nonnegative Lebesgue integral on each separate measure space.",
+      "hypotheses": "Normalization uses x ≠ 0. Pointwise bounds and the inner-product norm give densities at most one, and each domain condition gives positive density.",
+      "nonvacuity": "In the upstream singleton model the chosen state is the unit quaternion, and both densities are identically one.",
+      "quantifiers": "At each admissible x the densities use the same normalized vector and range over the separate α and β indices.",
+      "scope_and_credit": "Normalization is from Krishna’s right-division convention on p. 5 and the continuous Shannon definition on p. 10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The supremum uses even null indices and may be unattained. On admissible cases c is in [0,1], so the endpoint is finite and nonnegative.",
+      "clause": "overlap-and-lower-endpoint",
+      "conclusion": "The formula equates the sum of the two entropies to the middle Deutsch lower endpoint of equation (11).",
+      "definitions": "The overlap is the real supremum of quaternionic cross coefficient moduli. The endpoint is minus twice the natural logarithm of the quotient (1 + c) / 2.",
+      "dependencies": "The fixed target uses sSup of Set.range on the product and ENNReal.ofReal for the finite real Deutsch endpoint.",
+      "hypotheses": "The two pointwise norm bounds give c at most one. For an admissible state, Parseval makes both index spaces nonempty and cross moduli are nonnegative.",
+      "nonvacuity": "The equality model attains c = 1 and the lower equation with both entropies zero, as recorded in the fixed declaration.",
+      "quantifiers": "The overlap ranges over the full product Ω × Δ. Lower equality is tested at a single admissible state for each fixed pair.",
+      "scope_and_credit": "Krishna gives the lower endpoint in Theorem 2.9 on p. 11. The classification of equality at that endpoint is the TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An almost-everywhere unit-norm requirement still permits subunit vectors at null indices. Admissibility is separately pointwise.",
+      "clause": "statewise-rigidity",
+      "conclusion": "The target requires both the implication from lower equality to rigidity and the implication from rigidity to lower equality at that admissible state.",
+      "definitions": "Rigid is quaternionic module rank one together with norm one for μ-almost every τ index and ν-almost every ω index.",
+      "dependencies": "The three rigidity predicates are on line 72. The two directions are assembled in the fixed upstream result on lines 788–793.",
+      "hypotheses": "Both frame identities, both pointwise bounds and the three state premises remain in force in the two directions.",
+      "nonvacuity": "This universal clause may have an empty admissible domain for a fixed pair. The pairwise existence criterion and the equality model address existence explicitly.",
+      "quantifiers": "After choosing the pair and its frame hypotheses, the biconditional holds for every nonzero state in both entropy domains.",
+      "scope_and_credit": "The biconditional is the proposed classification answering the middle link of Krishna’s Question 2.12. The fixed TrureTuring theorem supplies the answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The resulting masses are exactly one in ENNReal. The conclusion excludes infinite masses and yields zero entropy for both measures.",
+      "clause": "simultaneous-chain-equality",
+      "conclusion": "Its scalar conclusions make the upper endpoint, entropy sum, Deutsch endpoint and rightmost zero all coincide in equation (11).",
+      "definitions": "SimultaneousEquality states separately that the two total masses and the overlap are one and that each entropy is zero.",
+      "dependencies": "Target.lean uses the two measures of Set.univ directly and the same overlap and entropy definitions as lowerEquality.",
+      "hypotheses": "The immediate antecedent is lower equality for the same state and the same frames, under the inherited space and admissibility premises.",
+      "nonvacuity": "In the fixed Dirac example all five equalities hold, and both index spaces contain one point.",
+      "quantifiers": "The implication applies to each admissible state of every pair satisfying the two frame premises and two norm bounds.",
+      "scope_and_credit": "This is simultaneous equality in Theorem 2.9, equation (11). The implication from lower equality is supplied by the fixed TrureTuring declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A null index with a zero frame vector defeats state existence even if all rigidity conditions hold. Nonzero subunit vectors at null indices are compatible with existence.",
+      "clause": "pairwise-existence",
+      "conclusion": "A lower-equality state exists exactly when all three rigidity conditions hold and no frame vector in either family is zero.",
+      "definitions": "The witness must be nonzero, belong to both entropy domains and satisfy lowerEquality. The right side combines rigid with every-index nonzero frame vectors.",
+      "dependencies": "The last two conjuncts use distinct universal quantifiers over Ω and Δ. The fixed result proves both existence directions on lines 796–803.",
+      "hypotheses": "Both frames still satisfy Parseval with measurable coefficients and the pointwise norm bounds, before this pair-level equivalence is asserted.",
+      "nonvacuity": "The reverse direction guarantees a state for each pair meeting the right side. The separate model realizes the right side for one concrete pair.",
+      "quantifiers": "For each pair satisfying the four frame premises, the left side quantifies over the existence of a single admissible nonzero state x.",
+      "scope_and_credit": "The pair quantifier answers Krishna’s wording on p. 12 for the Deutsch lower link. The explicit nonzero-vector condition is TrureTuring’s answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both index spaces of the model are singletons with Dirac mass one, and the quaternionic line and unit state exclude a vacuous realization.",
+      "clause": "equality-model",
+      "conclusion": "The first top-level conjunct establishes that at least one frame pair and state realize the frozen lower equality.",
+      "definitions": "EqualityModelExists packages the two frame predicates, the two bounds, a nonzero state, both entropy-domain memberships and lowerEquality.",
+      "dependencies": "The source check uses the local fixed Lean declaration at lines 724–774 and the first branch of result. Proof execution is assigned to topic repository CI.",
+      "hypotheses": "No external premises precede model existence. The witnesses must themselves satisfy all the assumptions used by the equality classification.",
+      "nonvacuity": "The fixed equality_model constructs the witness on the lifted quaternionic line with constant unit frame vectors and is used by result.",
+      "quantifiers": "The existential conjunct jointly chooses a complete carrier, two measured index spaces, both frames and one state at the same universe parameters.",
+      "scope_and_credit": "The explicit model is part of the proposed TrureTuring answer anchored in the frozen manuscript. Krishna supplies the question and the setting.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "276a78b8684ca323631f87289acc3e3fc144d3abcc2256e67cd361cb864e483c",
+  "repository": "lean4human/L4H-20261210-084131-CD07-QuaternionicDeutschLowerAndSimultaneousEquality",
+  "reviewer_operation": "site-review-1rnE2qtqA4EfnxwcMRMQnEFs-h85Z-hMCKItsKsuN2c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement includes the two measured frame families, their right quaternionic setting, pointwise and measurable hypotheses, normalized densities, extended entropies and the full-index overlap of (11). It specifies the middle-link equality classification for each admissible state, its whole-chain consequence, the frame-pair existence equivalence and a model. Each mathematical obligation has an exact frozen manuscript excerpt and an exact Lean fragment. The scope is the lower and simultaneous equality portion of Krishna’s Question 2.12, as solved by the pinned TrureTuring result.",
+  "source_digest": "461dafb60f00e4c33a702c56de8ee1b22a540336d3bf4f08ded2b85b713faa3a",
+  "target_id": "proposition"
+}
