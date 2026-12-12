@@ -4,6 +4,8 @@ import D5.S3.QuantumBounds.QuaternionicDeutschEquality
 
 open scoped Quaternion
 
+section
+
 universe u v w
 
 private def toUpstreamHilbert {Q : Type u} [NormedAddCommGroup Q] [Module ℍᵐᵒᵖ Q]
@@ -30,7 +32,7 @@ private def fromUpstreamHilbert {Q : Type u} [NormedAddCommGroup Q] [Module ℍ�
   conjugate_symmetry := h.conjugate_symmetry
   norm_eq := h.norm_eq
 
-theorem wishpool_solution : wishpool_target_prop.{u,v,w} := by
+private theorem quaternionicDeutschProof : wishpool_target_prop.{u,v,w} := by
   have hResult := D5.S3.QuantumBounds.QuaternionicDeutschEquality.result.{u,v,w}
   unfold D5.S3.QuantumBounds.QuaternionicDeutschEquality.claim at hResult
   obtain ⟨hModel, hClassify⟩ := hResult
@@ -48,3 +50,7 @@ theorem wishpool_solution : wishpool_target_prop.{u,v,w} := by
     have hωUp : D5.S3.QuantumBounds.QuaternionicDeutschEquality.ContinuousParseval hUp ν ω := hω
     exact hClassify Q normQ modQ completeQ hUp Ω Δ measurableΩ measurableΔ μ ν τ ω
       hτUp hωUp bτ bω
+
+end
+
+theorem wishpool_solution : wishpool_target_prop := quaternionicDeutschProof
